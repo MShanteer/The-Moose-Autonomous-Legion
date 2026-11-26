@@ -48,6 +48,13 @@ const CONSTRAINTS = process.env.LEGION_BRAIN_CONSTRAINTS || 'docs/BRAIN_CONSTRAI
 // identical to a healthy run. Say so, loudly, every time.
 if (!existsSync(CONSTRAINTS)) console.error(`[brain] WARNING: no constraints file at ${CONSTRAINTS} — this plan is produced with NO product invariants. Create it or set LEGION_BRAIN_CONSTRAINTS.`);
 
+// The brief is the Brain's whole picture of the product (docs/CONTEXT_BRIEF_RULE.md). Say so when it is missing a freshness stamp or has gone stale.
+try {
+  const stamp = existsSync(BRIEF) ? readFileSync(BRIEF, 'utf8').match(/^Last updated:\s*(\d{4}-\d{2}-\d{2})/m) : null;
+  if (existsSync(BRIEF) && !stamp) console.error(`[brain] WARNING: ${BRIEF} has no "Last updated: YYYY-MM-DD" line, so its age is unknown.`);
+  else if (stamp) { const days = Math.floor((Date.now() - Date.parse(stamp[1])) / 86400000); if (days > 14) console.error(`[brain] WARNING: ${BRIEF} was last updated ${days} days ago; the plan may describe a product that has changed.`); }
+} catch { /* a warning must never stop a plan */ }
+
 let rawArgv = process.argv.slice(2);
 const second = rawArgv.includes('--second');
 rawArgv = rawArgv.filter((a) => a !== '--second');

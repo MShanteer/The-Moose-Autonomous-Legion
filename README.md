@@ -83,6 +83,7 @@ npm run muscle -- --second      # same diff, a different model lineage — disag
 
 Optional, read from the repo you run in: `docs/CONTEXT_BRIEF.md` (inlined into
 every plan), `docs/BRAIN_CONSTRAINTS.md` (what a plan must never violate),
+`docs/CONTEXT_BRIEF.md` must be kept current in real time: the rule is [docs/CONTEXT_BRIEF_RULE.md](docs/CONTEXT_BRIEF_RULE.md), a starting page is [examples/CONTEXT_BRIEF.example.md](examples/CONTEXT_BRIEF.example.md), and `node scripts/check-context-brief.mjs` verifies it (`brain.mjs` also warns when it is stale or unstamped).
 `docs/REVIEW_CONTEXT.md` (your backend's false-positive classes and what to
 look for). The reviewer only accepts **verdict-shaped** output — a leading
 `VERDICT: CLEAN` or `VERDICT: FINDINGS` line with a body — and falls through
