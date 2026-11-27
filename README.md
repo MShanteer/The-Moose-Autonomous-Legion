@@ -83,6 +83,7 @@ npm run muscle -- --second      # same diff, a different model lineage — disag
 
 Optional, read from the repo you run in: `docs/CONTEXT_BRIEF.md` (inlined into
 every plan), `docs/BRAIN_CONSTRAINTS.md` (what a plan must never violate),
+The GitHub work loop (issue, branch, PR, test on Dev, owner merges, CI loop until green, clean up) is in [docs/GITHUB_HYGIENE.md](docs/GITHUB_HYGIENE.md), with `scripts/ci-watch.sh` to watch a PR's checks; the full rule templates live in the Legion Agent Intelligence repo.
 `docs/CONTEXT_BRIEF.md` must be kept current in real time: the rule is [docs/CONTEXT_BRIEF_RULE.md](docs/CONTEXT_BRIEF_RULE.md), a starting page is [examples/CONTEXT_BRIEF.example.md](examples/CONTEXT_BRIEF.example.md), and `node scripts/check-context-brief.mjs` verifies it (`brain.mjs` also warns when it is stale or unstamped).
 `docs/REVIEW_CONTEXT.md` (your backend's false-positive classes and what to
 look for). The reviewer only accepts **verdict-shaped** output — a leading
